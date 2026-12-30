@@ -10,7 +10,6 @@
        Sin dependencias externas obligatorias (pila de fuentes del sistema).
        ====================================================================== */
     :root {
-      /* Superficies y tipografía */
       --bg-app: #f3f5f9;
       --bg-surface: #ffffff;
       --bg-subtle: #f8fafc;
@@ -21,7 +20,6 @@
       --text-secondary: #475569;
       --text-muted: #64748b;
 
-      /* Marca y acciones */
       --brand: #2563eb;
       --brand-hover: #1d4ed8;
       --brand-soft: #eff6ff;
@@ -34,7 +32,6 @@
       --warning: #d97706;
       --warning-soft: #fffbeb;
 
-      /* Colores fijos por estado (consistentes en toda la app) */
       --st-pendiente: #4f647e;
       --st-pendiente-bg: #e8eef5;
       --st-pendiente-border: #b8c7d9;
@@ -53,7 +50,6 @@
       --st-aprobado-bg: #dcfce7;
       --st-aprobado-border: #86efac;
 
-      /* Colores por antigüedad en el estado actual (aplican en TODAS las columnas) */
       --age-normal-bg: #f1f5f9;
       --age-normal-text: #334155;
       --age-normal-border: #cbd5e1;
@@ -68,7 +64,6 @@
       --age-red-border: #f87171;
       --age-red-dot: #ef4444;
 
-      /* Sombras y radios */
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-card-hover: 0 10px 22px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
@@ -103,6 +98,11 @@
 
     button {
       cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     button:focus-visible,
@@ -146,7 +146,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .brand-mark {
@@ -180,19 +180,47 @@
       color: var(--text-muted);
     }
 
-    .phase-pill {
+    /* Indicador de modo: Supabase conectado vs Modo demo */
+    .mode-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 4px 10px;
       border-radius: var(--radius-full);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.02em;
       text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .mode-pill.demo {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .mode-pill.supabase {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .mode-pill.connecting {
       background: #eff6ff;
       color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      border-color: #bfdbfe;
+    }
+
+    .mode-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .login-mode-wrap {
       margin-bottom: 18px;
     }
 
@@ -206,6 +234,13 @@
       font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 6px;
+    }
+
+    .form-hint {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
 
     .form-input,
@@ -330,7 +365,7 @@
     }
 
     /* ======================================================================
-       BOTONES REUTILIZABLES
+       BOTONES
        ====================================================================== */
     .btn {
       display: inline-flex;
@@ -347,7 +382,7 @@
       transition: background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
 
-    .btn:active {
+    .btn:active:not(:disabled) {
       transform: translateY(1px);
     }
 
@@ -363,7 +398,7 @@
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--brand-hover);
     }
 
@@ -373,7 +408,7 @@
       border-color: var(--border-strong);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: #94a3b8;
     }
@@ -384,7 +419,7 @@
       border-color: transparent;
     }
 
-    .btn-ghost:hover {
+    .btn-ghost:hover:not(:disabled) {
       background: #e2e8f0;
       color: var(--text-primary);
     }
@@ -394,7 +429,7 @@
       color: #fff;
     }
 
-    .btn-success:hover {
+    .btn-success:hover:not(:disabled) {
       background: var(--success-hover);
     }
 
@@ -404,7 +439,7 @@
       border-color: #fdba74;
     }
 
-    .btn-warning:hover {
+    .btn-warning:hover:not(:disabled) {
       background: #ffedd5;
       border-color: #fb923c;
     }
@@ -415,7 +450,7 @@
       border-color: #fecaca;
     }
 
-    .btn-danger-outline:hover {
+    .btn-danger-outline:hover:not(:disabled) {
       background: var(--danger-soft);
       border-color: #f87171;
     }
@@ -425,6 +460,13 @@
       font-size: 0.79rem;
       border-radius: 7px;
       gap: 5px;
+    }
+
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      border-radius: 6px;
+      gap: 4px;
     }
 
     /* ======================================================================
@@ -509,6 +551,10 @@
       background: linear-gradient(135deg, #0d9488, #0f766e);
     }
 
+    .avatar.inactive {
+      background: #94a3b8;
+    }
+
     .avatar.sm {
       width: 24px;
       height: 24px;
@@ -553,14 +599,75 @@
       color: #115e59;
     }
 
-    /* Contenedor central */
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 0.69rem;
+      font-weight: 700;
+    }
+
+    .state-pill.active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .state-pill.inactive {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
     .main-container {
       max-width: 1580px;
       margin: 0 auto;
       padding: 18px 22px 40px;
     }
 
-    /* Panel de control y KPIs */
+    /* Banner global de modo demo / sin conexión */
+    .demo-banner {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .loading-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(37, 99, 235, 0.25);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 700ms linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     .controls-panel {
       display: flex;
       flex-direction: column;
@@ -570,7 +677,7 @@
 
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -693,7 +800,6 @@
       flex-shrink: 0;
     }
 
-    /* Leyenda de antigüedad */
     .legend-bar {
       display: flex;
       align-items: center;
@@ -765,7 +871,7 @@
       display: flex;
       flex-direction: column;
       min-height: 360px;
-      max-height: calc(100vh - 235px);
+      max-height: calc(100vh - 240px);
       overflow: hidden;
       transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
     }
@@ -889,7 +995,6 @@
       transform: scale(0.98);
     }
 
-    /* Acento lateral por antigüedad para lectura inmediata */
     .task-card.age-level-normal[data-state="pendiente"] { border-left-color: var(--st-pendiente); }
     .task-card.age-level-normal[data-state="en_proceso"] { border-left-color: var(--st-en-proceso); }
     .task-card.age-level-normal[data-state="revision"] { border-left-color: var(--st-revision); }
@@ -1055,7 +1160,6 @@
       white-space: nowrap;
     }
 
-    /* Último comentario de la jefa SIEMPRE VISIBLE en la tarjeta */
     .latest-review-box {
       padding: 9px 10px;
       border-radius: var(--radius-sm);
@@ -1093,7 +1197,6 @@
       word-break: break-word;
     }
 
-    /* Desplegables: Historial de revisiones y Tiempos por etapa */
     .card-details {
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
@@ -1150,13 +1253,8 @@
       font-size: 0.77rem;
     }
 
-    .review-item.devuelta {
-      border-left: 3px solid #e11d48;
-    }
-
-    .review-item.aprobada {
-      border-left: 3px solid #16a34a;
-    }
+    .review-item.devuelta { border-left: 3px solid #e11d48; }
+    .review-item.aprobada { border-left: 3px solid #16a34a; }
 
     .review-item-head {
       display: flex;
@@ -1175,15 +1273,8 @@
       text-transform: uppercase;
     }
 
-    .review-type-pill.devuelta {
-      background: #ffe4e6;
-      color: #be123c;
-    }
-
-    .review-type-pill.aprobada {
-      background: #dcfce7;
-      color: #166534;
-    }
+    .review-type-pill.devuelta { background: #ffe4e6; color: #be123c; }
+    .review-type-pill.aprobada { background: #dcfce7; color: #166534; }
 
     .review-date {
       font-size: 0.69rem;
@@ -1204,7 +1295,6 @@
       word-break: break-word;
     }
 
-    /* Cuadrícula de tiempos acumulados por etapa (vista Jefa) */
     .stage-times-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1238,7 +1328,6 @@
       color: var(--text-primary);
     }
 
-    /* Acciones de tarjeta */
     .card-actions {
       display: flex;
       align-items: center;
@@ -1288,7 +1377,7 @@
     }
 
     .modal.modal-lg {
-      max-width: 780px;
+      max-width: 860px;
     }
 
     @keyframes modalIn {
@@ -1392,7 +1481,6 @@
       font-weight: 600;
     }
 
-    /* Tabla de usuarios */
     .users-section-title {
       margin: 0 0 10px;
       font-size: 0.88rem;
@@ -1417,28 +1505,34 @@
     .users-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       text-align: left;
     }
 
     .users-table th {
       background: var(--bg-subtle);
-      padding: 9px 12px;
-      font-size: 0.75rem;
+      padding: 9px 11px;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--text-muted);
       border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
     }
 
     .users-table td {
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border-light);
       vertical-align: middle;
     }
 
     .users-table tr:last-child td {
       border-bottom: none;
+    }
+
+    .users-table tr.is-inactive {
+      opacity: 0.68;
+      background: #f8fafc;
     }
 
     .user-cell {
@@ -1449,21 +1543,21 @@
 
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     /* ======================================================================
-       TOASTS DE NOTIFICACIÓN
+       TOASTS DE NOTIFICACIÓN (abajo izquierda para no tapar cabecera ni botones derechos)
        ====================================================================== */
     .toast-container {
       position: fixed;
-      top: 72px;
-      right: 18px;
+      bottom: 16px;
+      left: 16px;
       z-index: 140;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: min(370px, calc(100vw - 32px));
+      max-width: min(360px, calc(100vw - 32px));
       pointer-events: none;
     }
 
@@ -1488,7 +1582,7 @@
     .toast.warning { border-left-color: #f59e0b; }
 
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -1510,7 +1604,6 @@
       color: #fff;
     }
 
-    /* Banner informativo de seguridad en Fase 1 */
     .worker-banner {
       padding: 10px 14px;
       border-radius: var(--radius-md);
@@ -1526,9 +1619,12 @@
     }
 
     /* ======================================================================
-       RESPONSIVE (TABLET Y MÓVIL)
+       RESPONSIVE
        ====================================================================== */
     @media (max-width: 1020px) {
+      .kpi-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
       .board {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1590,7 +1686,6 @@
 <body>
   <!-- ======================================================================
        VISTA 1: PANTALLA DE INICIO DE SESIÓN
-       Bloquea completamente el acceso al tablero sin sesión autenticada.
        ====================================================================== -->
   <section id="loginView" class="login-shell" aria-label="Inicio de sesión">
     <div class="login-card">
@@ -1608,7 +1703,12 @@
         </div>
       </div>
 
-      <span class="phase-pill">Fase 1 · Demo localStorage</span>
+      <div class="login-mode-wrap">
+        <span id="loginModeBadge" class="mode-pill connecting">
+          <span class="mode-dot" aria-hidden="true"></span>
+          <span id="loginModeText">Comprobando conexión...</span>
+        </span>
+      </div>
 
       <form id="loginForm" novalidate>
         <div id="loginError" class="login-error hidden" role="alert"></div>
@@ -1653,25 +1753,25 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Iniciar sesión</button>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Iniciar sesión</button>
       </form>
 
       <div class="demo-accounts">
-        <p class="demo-accounts-title">Cuentas precargadas (clic para rellenar)</p>
+        <p id="demoAccountsTitle" class="demo-accounts-title">Cuentas de prueba (clic para rellenar)</p>
         <div class="demo-grid">
-          <button type="button" class="demo-btn" data-fill-user="patty2026" data-fill-pass="1234">
+          <button type="button" id="fillJefaBtn" class="demo-btn" data-fill-user="patty2026" data-fill-pass="1234">
             <strong>Patty (Jefa)</strong>
-            <span>patty2026 / 1234</span>
+            <span id="fillJefaHint">patty2026 / 1234</span>
           </button>
-          <button type="button" class="demo-btn" data-fill-user="patty2026T" data-fill-pass="1234">
+          <button type="button" id="fillWorkerBtn" class="demo-btn" data-fill-user="patty2026T" data-fill-pass="1234">
             <strong>Trabajador demo</strong>
-            <span>patty2026T / 1234</span>
+            <span id="fillWorkerHint">patty2026T / 1234</span>
           </button>
         </div>
       </div>
 
-      <p class="login-footnote">
-        Los datos se guardan localmente en este navegador. En Fase 2 se conectará Supabase Auth y RLS.
+      <p id="loginFootnote" class="login-footnote">
+        Cargando configuración de persistencia...
       </p>
     </div>
   </section>
@@ -1697,6 +1797,11 @@
         </div>
 
         <div class="topbar-right">
+          <span id="connectionBadge" class="mode-pill demo">
+            <span class="mode-dot" aria-hidden="true"></span>
+            <span id="connectionBadgeText">Modo demo</span>
+          </span>
+
           <div class="user-chip">
             <div id="headerAvatar" class="avatar" aria-hidden="true">P</div>
             <div class="user-chip-info">
@@ -1714,11 +1819,22 @@
     </header>
 
     <main class="main-container">
+      <!-- Aviso visible cuando config.js no tiene credenciales de Supabase -->
+      <div id="demoModeBanner" class="demo-banner hidden" role="status">
+        <span>
+          <strong>Modo demo: sin conexión a Supabase.</strong> Los datos se guardan solo en este navegador (<code>localStorage</code>). Configura <code>config.js</code> para sincronizar en tiempo real.
+        </span>
+      </div>
+
+      <!-- Indicador de carga para consultas remotas -->
+      <div id="loadingBar" class="loading-bar hidden" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loadingBarText">Sincronizando datos con Supabase...</span>
+      </div>
+
       <section class="controls-panel" aria-label="Resumen y controles del tablero">
-        <!-- Contadores KPI -->
         <div id="kpiRow" class="kpi-row"></div>
 
-        <!-- Barra de herramientas: filtros + acciones exclusivas de Jefa -->
         <div class="toolbar">
           <div class="toolbar-filters">
             <div class="filter-group">
@@ -1754,20 +1870,18 @@
             <button type="button" id="openUsersBtn" class="btn btn-secondary btn-sm">
               Gestionar usuarios
             </button>
-            <button type="button" id="resetDemoBtn" class="btn btn-ghost btn-sm" title="Restaurar usuarios y tareas de demostración">
+            <button type="button" id="resetDemoBtn" class="btn btn-ghost btn-sm hidden" title="Restaurar usuarios y tareas de demostración">
               Restablecer demo
             </button>
           </div>
         </div>
 
-        <!-- Banner contextual para trabajador -->
         <div id="workerBanner" class="worker-banner hidden">
           <span>
             <strong>Vista de trabajador:</strong> solo ves las tareas asignadas a ti. Puedes iniciar tus tareas en <em>Pendiente</em> y enviarlas a <em>Revisión</em> desde <em>En proceso</em>.
           </span>
         </div>
 
-        <!-- Leyenda de antigüedad + estado de actualización en vivo -->
         <div class="legend-bar">
           <div class="legend-items">
             <span><strong>Antigüedad en estado actual:</strong></span>
@@ -1777,7 +1891,7 @@
           </div>
           <div class="sync-hint">
             <span class="live-dot" aria-hidden="true"></span>
-            <span>Tiempos en vivo (actualización cada 30 s)</span>
+            <span id="syncHintText">Tiempos en vivo (actualización cada 30 s)</span>
           </div>
         </div>
       </section>
@@ -1841,7 +1955,7 @@
           </div>
 
           <div class="form-field">
-            <label for="taskAssigneeSelect">Asignar a trabajador *</label>
+            <label for="taskAssigneeSelect">Asignar a trabajador activo *</label>
             <select id="taskAssigneeSelect" class="form-select" required></select>
           </div>
 
@@ -1849,7 +1963,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-close-modal="newTaskModal">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Crear tarea</button>
+          <button type="submit" id="newTaskSubmitBtn" class="btn btn-primary">Crear tarea</button>
         </div>
       </form>
     </div>
@@ -1914,10 +2028,12 @@
               <div class="form-field">
                 <label for="newUserUsername">Usuario *</label>
                 <input id="newUserUsername" type="text" class="form-input" placeholder="Ej. ana2026T" autocomplete="off" required>
+                <span id="newUserEmailHint" class="form-hint">Se mapeará internamente a usuario@miapp.local en Supabase.</span>
               </div>
               <div class="form-field">
                 <label for="newUserPassword">Contraseña *</label>
-                <input id="newUserPassword" type="password" class="form-input" placeholder="Contraseña inicial" autocomplete="new-password" required>
+                <input id="newUserPassword" type="password" class="form-input" placeholder="Mínimo 6 caracteres en Supabase" autocomplete="new-password" required>
+                <span id="newUserPasswordHint" class="form-hint"></span>
               </div>
             </div>
             <div class="form-grid-2" style="align-items: end;">
@@ -1929,7 +2045,7 @@
                 </select>
               </div>
               <div style="display: flex; justify-content: flex-end;">
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar usuario</button>
+                <button type="submit" id="newUserSubmitBtn" class="btn btn-primary" style="width: 100%;">Guardar usuario</button>
               </div>
             </div>
             <div id="newUserError" class="form-error hidden" role="alert"></div>
@@ -1945,16 +2061,16 @@
                 <th>Usuario</th>
                 <th>Puesto</th>
                 <th>Rol</th>
-                <th>Tareas asignadas</th>
+                <th>Estado</th>
+                <th>Tareas</th>
                 <th>Alta</th>
+                <th>Acción</th>
               </tr>
             </thead>
             <tbody id="usersTableBody"></tbody>
           </table>
         </div>
-        <p style="margin: 10px 0 0; font-size: 0.76rem; color: var(--text-muted);">
-          Nota Fase 1: los usuarios se guardan en <code>localStorage</code> para demostración. En Fase 2 se migrarán a Supabase Auth y la tabla <code>profiles</code>.
-        </p>
+        <p id="usersStorageNote" style="margin: 10px 0 0; font-size: 0.76rem; color: var(--text-muted);"></p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-close-modal="usersModal">Cerrar</button>
@@ -1965,1662 +2081,9 @@
   <!-- Contenedor de notificaciones toast -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script>
-    (() => {
-      "use strict";
-
-      /* ======================================================================
-         1. CONFIGURACIÓN Y CONSTANTES
-         ====================================================================== */
-      const STORAGE_KEY = "kanban_patty_v1";
-      const SESSION_KEY = "kanban_patty_session_v1";
-
-      const MINUTE_MS = 60 * 1000;
-      const HOUR_MS = 60 * MINUTE_MS;
-      const DAY_MS = 24 * HOUR_MS;
-      const TIMER_INTERVAL_MS = 30 * 1000; // Actualización en vivo cada 30 s
-
-      // Umbrales de color por antigüedad en el estado actual (aplican en TODAS las columnas)
-      const AGE_ORANGE_MS = 3 * DAY_MS; // >= 3 días → NARANJA
-      const AGE_RED_MS = 5 * DAY_MS;    // >= 5 días → ROJO
-
-      const STATES = [
-        { id: "pendiente", label: "Pendiente" },
-        { id: "en_proceso", label: "En proceso" },
-        { id: "revision", label: "Revisión" },
-        { id: "aprobado", label: "Aprobado" }
-      ];
-
-      const STATE_LABELS = Object.fromEntries(STATES.map((s) => [s.id, s.label]));
-
-      /* ======================================================================
-         2. DATOS SEMILLA (DEMOSTRACIÓN)
-         Estructura pensada para mapear 1:1 a Supabase (profiles, tasks, reviews)
-         ====================================================================== */
-      function buildSeedData() {
-        const now = Date.now();
-
-        const users = [
-          {
-            id: "u_jefa_demo",
-            usuario: "patty2026",
-            password: "1234", // Solo Fase 1 demo (nunca usar en producción real)
-            nombre: "Patty",
-            puesto: "Jefa",
-            rol: "jefa",
-            creadoEn: now - 14 * DAY_MS
-          },
-          {
-            id: "u_trab_demo",
-            usuario: "patty2026T",
-            password: "1234", // Solo Fase 1 demo (nunca usar en producción real)
-            nombre: "Trabajador demo",
-            puesto: "Trabajador",
-            rol: "trabajador",
-            creadoEn: now - 14 * DAY_MS
-          }
-        ];
-
-        const tasks = [
-          {
-            id: "t_demo_1",
-            titulo: "Actualizar guía de incorporación",
-            descripcion: "Revisar los pasos de bienvenida para nuevos ingresos e incorporar los enlaces actualizados.",
-            asignadoA: "u_trab_demo",
-            creadaPor: "u_jefa_demo",
-            estado: "pendiente",
-            estadoDesde: now - (6 * HOUR_MS + 25 * MINUTE_MS),
-            creadaEn: now - (6 * HOUR_MS + 25 * MINUTE_MS),
-            revisadaPendiente: false,
-            tiemposAcumulados: { pendiente: 0, en_proceso: 0, revision: 0, aprobado: 0 },
-            historialEstados: [
-              { de: null, a: "pendiente", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - (6 * HOUR_MS + 25 * MINUTE_MS), duracionAnteriorMs: 0 }
-            ],
-            reviews: []
-          },
-          {
-            id: "t_demo_2",
-            titulo: "Plantilla mensual de reportes",
-            descripcion: "Elaborar plantilla ejecutiva con indicadores clave del mes y comparativa contra el periodo anterior.",
-            asignadoA: "u_trab_demo",
-            creadaPor: "u_jefa_demo",
-            estado: "pendiente",
-            estadoDesde: now - (1 * DAY_MS + 2 * HOUR_MS),
-            creadaEn: now - 6 * DAY_MS,
-            revisadaPendiente: true,
-            tiemposAcumulados: {
-              pendiente: 12 * HOUR_MS,
-              en_proceso: 3 * DAY_MS + 2 * HOUR_MS,
-              revision: 1 * DAY_MS + 8 * HOUR_MS,
-              aprobado: 0
-            },
-            historialEstados: [
-              { de: null, a: "pendiente", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - 6 * DAY_MS, duracionAnteriorMs: 0 },
-              { de: "revision", a: "pendiente", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - 3 * DAY_MS, duracionAnteriorMs: 18 * HOUR_MS },
-              { de: "revision", a: "pendiente", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - (1 * DAY_MS + 2 * HOUR_MS), duracionAnteriorMs: 14 * HOUR_MS }
-            ],
-            reviews: [
-              {
-                id: "r_demo_1",
-                autorId: "u_jefa_demo",
-                autorNombre: "Patty",
-                tipo: "devuelta",
-                comentario: "Falta incluir el resumen ejecutivo al inicio y la columna de variación porcentual.",
-                creadaEn: now - 3 * DAY_MS
-              },
-              {
-                id: "r_demo_2",
-                autorId: "u_jefa_demo",
-                autorNombre: "Patty",
-                tipo: "devuelta",
-                comentario: "Excelente avance en la tabla, pero falta ajustar los totales del trimestre y agregar fuente de datos.",
-                creadaEn: now - (1 * DAY_MS + 2 * HOUR_MS)
-              }
-            ]
-          },
-          {
-            id: "t_demo_3",
-            titulo: "Consolidar inventario de materiales Q4",
-            descripcion: "Validar conteo físico contra registros del sistema y documentar cualquier diferencia encontrada.",
-            asignadoA: "u_trab_demo",
-            creadaPor: "u_jefa_demo",
-            estado: "en_proceso",
-            estadoDesde: now - (3 * DAY_MS + 5 * HOUR_MS), // >= 3 días → NARANJA
-            creadaEn: now - 4 * DAY_MS,
-            revisadaPendiente: false,
-            tiemposAcumulados: {
-              pendiente: 19 * HOUR_MS,
-              en_proceso: 0,
-              revision: 0,
-              aprobado: 0
-            },
-            historialEstados: [
-              { de: null, a: "pendiente", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - 4 * DAY_MS, duracionAnteriorMs: 0 },
-              { de: "pendiente", a: "en_proceso", autorId: "u_trab_demo", autorNombre: "Trabajador demo", en: now - (3 * DAY_MS + 5 * HOUR_MS), duracionAnteriorMs: 19 * HOUR_MS }
-            ],
-            reviews: []
-          },
-          {
-            id: "t_demo_4",
-            titulo: "Propuesta de presupuesto anual 2027",
-            descripcion: "Integrar cotizaciones de proveedores clave y proyección trimestral lista para aprobación.",
-            asignadoA: "u_trab_demo",
-            creadaPor: "u_jefa_demo",
-            estado: "revision",
-            estadoDesde: now - (5 * DAY_MS + 3 * HOUR_MS), // >= 5 días → ROJO
-            creadaEn: now - 8 * DAY_MS,
-            revisadaPendiente: false,
-            tiemposAcumulados: {
-              pendiente: 10 * HOUR_MS,
-              en_proceso: 2 * DAY_MS + 11 * HOUR_MS,
-              revision: 0,
-              aprobado: 0
-            },
-            historialEstados: [
-              { de: null, a: "pendiente", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - 8 * DAY_MS, duracionAnteriorMs: 0 },
-              { de: "pendiente", a: "en_proceso", autorId: "u_trab_demo", autorNombre: "Trabajador demo", en: now - (7 * DAY_MS + 14 * HOUR_MS), duracionAnteriorMs: 10 * HOUR_MS },
-              { de: "en_proceso", a: "revision", autorId: "u_trab_demo", autorNombre: "Trabajador demo", en: now - (5 * DAY_MS + 3 * HOUR_MS), duracionAnteriorMs: 2 * DAY_MS + 11 * HOUR_MS }
-            ],
-            reviews: []
-          },
-          {
-            id: "t_demo_5",
-            titulo: "Minuta de reunión de cierre de mes",
-            descripcion: "Documentar acuerdos, responsables y fechas compromiso acordadas en la sesión operativa.",
-            asignadoA: "u_trab_demo",
-            creadaPor: "u_jefa_demo",
-            estado: "aprobado",
-            estadoDesde: now - (14 * HOUR_MS + 18 * MINUTE_MS),
-            creadaEn: now - 3 * DAY_MS,
-            revisadaPendiente: false,
-            tiemposAcumulados: {
-              pendiente: 8 * HOUR_MS,
-              en_proceso: 1 * DAY_MS + 10 * HOUR_MS,
-              revision: 15 * HOUR_MS + 42 * MINUTE_MS,
-              aprobado: 0
-            },
-            historialEstados: [
-              { de: null, a: "pendiente", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - 3 * DAY_MS, duracionAnteriorMs: 0 },
-              { de: "pendiente", a: "en_proceso", autorId: "u_trab_demo", autorNombre: "Trabajador demo", en: now - (2 * DAY_MS + 16 * HOUR_MS), duracionAnteriorMs: 8 * HOUR_MS },
-              { de: "en_proceso", a: "revision", autorId: "u_trab_demo", autorNombre: "Trabajador demo", en: now - (1 * DAY_MS + 6 * HOUR_MS), duracionAnteriorMs: 1 * DAY_MS + 10 * HOUR_MS },
-              { de: "revision", a: "aprobado", autorId: "u_jefa_demo", autorNombre: "Patty", en: now - (14 * HOUR_MS + 18 * MINUTE_MS), duracionAnteriorMs: 15 * HOUR_MS + 42 * MINUTE_MS }
-            ],
-            reviews: [
-              {
-                id: "r_demo_3",
-                autorId: "u_jefa_demo",
-                autorNombre: "Patty",
-                tipo: "aprobada",
-                comentario: "Documento claro y completo. Acuerdos y responsables bien definidos, aprobado.",
-                creadaEn: now - (14 * HOUR_MS + 18 * MINUTE_MS)
-              }
-            ]
-          }
-        ];
-
-        return { version: 1, users, tasks };
-      }
-
-      /* ======================================================================
-         3. UTILIDADES GENERALES (XSS, IDs, FECHAS)
-         ====================================================================== */
-      function generateId(prefix) {
-        if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-          return `${prefix}_${crypto.randomUUID().slice(0, 8)}`;
-        }
-        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-      }
-
-      function escapeHtml(value) {
-        return String(value ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function getInitials(name) {
-        const parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
-        if (parts.length === 0) return "?";
-        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      }
-
-      function formatShortDate(timestamp) {
-        if (!timestamp) return "—";
-        try {
-          return new Date(timestamp).toLocaleDateString("es-MX", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-          });
-        } catch {
-          return new Date(timestamp).toLocaleDateString();
-        }
-      }
-
-      function formatDateTime(timestamp) {
-        if (!timestamp) return "—";
-        try {
-          return new Date(timestamp).toLocaleString("es-MX", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-          });
-        } catch {
-          return new Date(timestamp).toLocaleString();
-        }
-      }
-
-      /* ======================================================================
-         4. SERVICIO DE ALMACENAMIENTO (localStorage)
-         Encapsulado para facilitar su reemplazo por Supabase en Fase 2.
-         ====================================================================== */
-      const StorageService = {
-        load() {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) {
-              const seed = buildSeedData();
-              this.save(seed);
-              return seed;
-            }
-            const parsed = JSON.parse(raw);
-            if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.tasks)) {
-              throw new Error("Estructura de datos inválida");
-            }
-            // Normalización defensiva de tareas cargadas manualmente desde DevTools
-            parsed.tasks = parsed.tasks.map((t) => this.normalizeTask(t));
-            return parsed;
-          } catch (err) {
-            console.warn("No se pudo leer localStorage; usando datos semilla:", err);
-            const seed = buildSeedData();
-            this.save(seed);
-            return seed;
-          }
-        },
-
-        normalizeTask(task) {
-          const baseTimes = { pendiente: 0, en_proceso: 0, revision: 0, aprobado: 0 };
-          return {
-            id: task.id || generateId("t"),
-            titulo: String(task.titulo || "Sin título"),
-            descripcion: String(task.descripcion || ""),
-            asignadoA: task.asignadoA || "",
-            creadaPor: task.creadaPor || "",
-            estado: STATE_LABELS[task.estado] ? task.estado : "pendiente",
-            estadoDesde: Number(task.estadoDesde) || Date.now(),
-            creadaEn: Number(task.creadaEn) || Date.now(),
-            revisadaPendiente: Boolean(task.revisadaPendiente),
-            tiemposAcumulados: Object.assign(baseTimes, task.tiemposAcumulados || {}),
-            historialEstados: Array.isArray(task.historialEstados) ? task.historialEstados : [],
-            reviews: Array.isArray(task.reviews) ? task.reviews : []
-          };
-        },
-
-        save(data) {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            return true;
-          } catch (err) {
-            console.error("Error guardando en localStorage:", err);
-            showToast("No se pudo guardar en el almacenamiento local del navegador.", "error");
-            return false;
-          }
-        },
-
-        resetToSeed() {
-          const seed = buildSeedData();
-          this.save(seed);
-          return seed;
-        },
-
-        loadSession() {
-          try {
-            const raw = localStorage.getItem(SESSION_KEY);
-            return raw ? JSON.parse(raw) : null;
-          } catch {
-            return null;
-          }
-        },
-
-        saveSession(userId) {
-          try {
-            localStorage.setItem(SESSION_KEY, JSON.stringify({ userId, loginAt: Date.now() }));
-          } catch (err) {
-            console.error("Error guardando sesión:", err);
-          }
-        },
-
-        clearSession() {
-          try {
-            localStorage.removeItem(SESSION_KEY);
-          } catch (err) {
-            console.error("Error limpiando sesión:", err);
-          }
-        }
-      };
-
-      /* ======================================================================
-         5. CONTROL DE TIEMPOS POR ETAPA
-         ====================================================================== */
-      const TimeTracker = {
-        formatDuration(ms) {
-          const safeMs = Math.max(0, Number(ms) || 0);
-          const totalMinutes = Math.floor(safeMs / MINUTE_MS);
-
-          if (totalMinutes < 1) {
-            return "< 1 min";
-          }
-
-          if (totalMinutes < 60) {
-            return `${totalMinutes} min`;
-          }
-
-          const totalHours = Math.floor(totalMinutes / 60);
-          const remainingMinutes = totalMinutes % 60;
-
-          if (totalHours < 24) {
-            return remainingMinutes > 0
-              ? `${totalHours} h ${remainingMinutes} min`
-              : `${totalHours} h`;
-          }
-
-          const days = Math.floor(totalHours / 24);
-          const remainingHours = totalHours % 24;
-          const dayLabel = days === 1 ? "día" : "días";
-
-          return remainingHours > 0
-            ? `${days} ${dayLabel} ${remainingHours} h`
-            : `${days} ${dayLabel}`;
-        },
-
-        getElapsedInCurrentState(task, now = Date.now()) {
-          return Math.max(0, now - Number(task.estadoDesde || now));
-        },
-
-        getAgingLevel(elapsedMs) {
-          if (elapsedMs >= AGE_RED_MS) return "red";
-          if (elapsedMs >= AGE_ORANGE_MS) return "orange";
-          return "normal";
-        },
-
-        getAgingLabel(level) {
-          if (level === "red") return "Crítico (5+ días)";
-          if (level === "orange") return "Atención (3+ días)";
-          return "En tiempo (0–2 días)";
-        },
-
-        getTotalTimeInStage(task, stageId, now = Date.now()) {
-          const accumulated = Number(task.tiemposAcumulados?.[stageId] || 0);
-          if (task.estado === stageId) {
-            return accumulated + this.getElapsedInCurrentState(task, now);
-          }
-          return accumulated;
-        }
-      };
-
-      /* ======================================================================
-         6. MOTOR DE REGLAS DE TRANSICIÓN (VALIDACIÓN ESTRICTA)
-         Única fuente de verdad para botones y arrastrar/soltar.
-         La regla depende SIEMPRE del ROL ACTIVO y la ASIGNACIÓN.
-         ====================================================================== */
-      const WorkflowRules = {
-        canCreateTask(user) {
-          return Boolean(user && user.rol === "jefa");
-        },
-
-        validateTransition(user, task, targetState, options = {}) {
-          if (!user) {
-            return { allowed: false, message: "Debes iniciar sesión para realizar esta acción." };
-          }
-          if (!task) {
-            return { allowed: false, message: "No se encontró la tarea seleccionada." };
-          }
-          if (!STATE_LABELS[targetState]) {
-            return { allowed: false, message: "Estado destino inválido." };
-          }
-
-          const fromState = task.estado;
-          if (fromState === targetState) {
-            return { allowed: false, message: "La tarea ya se encuentra en esa columna." };
-          }
-
-          // Pendiente -> En proceso (SOLO trabajador asignado; Jefa NO puede)
-          if (fromState === "pendiente" && targetState === "en_proceso") {
-            if (user.rol === "jefa") {
-              return {
-                allowed: false,
-                message: "Acción no permitida: la Jefa no puede mover tareas de Pendiente a En proceso. Solo el trabajador asignado puede iniciar la tarea."
-              };
-            }
-            if (task.asignadoA !== user.id) {
-              return {
-                allowed: false,
-                message: "Acción no permitida: solo el trabajador asignado puede iniciar esta tarea."
-              };
-            }
-            return { allowed: true };
-          }
-
-          // En proceso -> Revisión (SOLO trabajador asignado)
-          if (fromState === "en_proceso" && targetState === "revision") {
-            if (user.rol === "jefa") {
-              return {
-                allowed: false,
-                message: "Acción no permitida: solo el trabajador asignado puede enviar la tarea a Revisión."
-              };
-            }
-            if (task.asignadoA !== user.id) {
-              return {
-                allowed: false,
-                message: "Acción no permitida: solo el trabajador asignado puede mover esta tarea."
-              };
-            }
-            return { allowed: true };
-          }
-
-          // Revisión -> Aprobado (SOLO Jefa + comentario obligatorio)
-          if (fromState === "revision" && targetState === "aprobado") {
-            if (user.rol !== "jefa") {
-              return {
-                allowed: false,
-                message: "Acción no permitida: solo la Jefa puede aprobar tareas en Revisión."
-              };
-            }
-            if (!options.skipCommentCheck) {
-              const comment = String(options.comment || "").trim();
-              if (!comment) {
-                return {
-                  allowed: false,
-                  message: "Debes escribir un comentario de aprobación obligatorio."
-                };
-              }
-            }
-            return { allowed: true, requiresComment: true, reviewType: "aprobada" };
-          }
-
-          // Revisión -> Pendiente (devolver) (SOLO Jefa + comentario obligatorio)
-          if (fromState === "revision" && targetState === "pendiente") {
-            if (user.rol !== "jefa") {
-              return {
-                allowed: false,
-                message: "Acción no permitida: solo la Jefa puede devolver tareas desde Revisión."
-              };
-            }
-            if (!options.skipCommentCheck) {
-              const comment = String(options.comment || "").trim();
-              if (!comment) {
-                return {
-                  allowed: false,
-                  message: "Debes escribir un comentario explicando qué corregir antes de devolver la tarea."
-                };
-              }
-            }
-            return { allowed: true, requiresComment: true, reviewType: "devuelta" };
-          }
-
-          // Cualquier otra transición queda estrictamente prohibida
-          return {
-            allowed: false,
-            message: `Transición no permitida de "${STATE_LABELS[fromState]}" a "${STATE_LABELS[targetState]}" para tu rol activo (${user.rol === "jefa" ? "Jefa" : "Trabajador"}).`
-          };
-        },
-
-        executeTransition(user, task, targetState, comment = "") {
-          const check = this.validateTransition(user, task, targetState, { comment });
-          if (!check.allowed) {
-            return { ok: false, message: check.message };
-          }
-
-          const now = Date.now();
-          const prevState = task.estado;
-          const elapsedInPrev = Math.max(0, now - Number(task.estadoDesde || now));
-
-          // Acumular tiempo de la etapa que finaliza y reiniciar reloj de la nueva etapa
-          if (!task.tiemposAcumulados) {
-            task.tiemposAcumulados = { pendiente: 0, en_proceso: 0, revision: 0, aprobado: 0 };
-          }
-          task.tiemposAcumulados[prevState] = Number(task.tiemposAcumulados[prevState] || 0) + elapsedInPrev;
-
-          task.estado = targetState;
-          task.estadoDesde = now;
-
-          if (!Array.isArray(task.historialEstados)) {
-            task.historialEstados = [];
-          }
-          task.historialEstados.push({
-            de: prevState,
-            a: targetState,
-            autorId: user.id,
-            autorNombre: user.nombre,
-            en: now,
-            duracionAnteriorMs: elapsedInPrev
-          });
-
-          const trimmedComment = String(comment || "").trim();
-
-          if (prevState === "revision" && targetState === "aprobado") {
-            task.revisadaPendiente = false;
-            task.reviews.push({
-              id: generateId("r"),
-              autorId: user.id,
-              autorNombre: user.nombre,
-              tipo: "aprobada",
-              comentario: trimmedComment,
-              creadaEn: now
-            });
-          } else if (prevState === "revision" && targetState === "pendiente") {
-            task.revisadaPendiente = true;
-            task.reviews.push({
-              id: generateId("r"),
-              autorId: user.id,
-              autorNombre: user.nombre,
-              tipo: "devuelta",
-              comentario: trimmedComment,
-              creadaEn: now
-            });
-          } else if (prevState === "en_proceso" && targetState === "revision") {
-            // Al reenviar a revisión ya no está pendiente de corregir; el historial permanece intacto
-            task.revisadaPendiente = false;
-          }
-
-          return { ok: true, prevState, targetState };
-        }
-      };
-
-      /* ======================================================================
-         7. ESTADO EN MEMORIA DE LA APLICACIÓN
-         ====================================================================== */
-      let appData = StorageService.load();
-      let currentUser = null;
-      let timerHandle = null;
-      let lastMovedTaskId = null;
-      let draggedTaskId = null;
-
-      // Conserva qué desplegables están abiertos al re-renderizar el tablero
-      const expandedReviews = new Set();
-      const expandedTimes = new Set();
-
-      // Contexto del modal de revisión activo
-      let pendingReview = null; // { taskId, targetState }
-
-      /* ======================================================================
-         8. REFERENCIAS DEL DOM
-         ====================================================================== */
-      const els = {
-        loginView: document.getElementById("loginView"),
-        appView: document.getElementById("appView"),
-        loginForm: document.getElementById("loginForm"),
-        loginUsername: document.getElementById("loginUsername"),
-        loginPassword: document.getElementById("loginPassword"),
-        loginError: document.getElementById("loginError"),
-        togglePasswordBtn: document.getElementById("togglePasswordBtn"),
-
-        headerAvatar: document.getElementById("headerAvatar"),
-        headerUserName: document.getElementById("headerUserName"),
-        headerUserPuesto: document.getElementById("headerUserPuesto"),
-        headerRoleBadge: document.getElementById("headerRoleBadge"),
-        topbarSubtitle: document.getElementById("topbarSubtitle"),
-        logoutBtn: document.getElementById("logoutBtn"),
-
-        kpiRow: document.getElementById("kpiRow"),
-        searchInput: document.getElementById("searchInput"),
-        workerFilterGroup: document.getElementById("workerFilterGroup"),
-        workerFilter: document.getElementById("workerFilter"),
-        ageFilter: document.getElementById("ageFilter"),
-        jefaActions: document.getElementById("jefaActions"),
-        workerBanner: document.getElementById("workerBanner"),
-        openNewTaskBtn: document.getElementById("openNewTaskBtn"),
-        openUsersBtn: document.getElementById("openUsersBtn"),
-        resetDemoBtn: document.getElementById("resetDemoBtn"),
-
-        kanbanBoard: document.getElementById("kanbanBoard"),
-
-        newTaskModal: document.getElementById("newTaskModal"),
-        newTaskForm: document.getElementById("newTaskForm"),
-        taskTitleInput: document.getElementById("taskTitleInput"),
-        taskDescInput: document.getElementById("taskDescInput"),
-        taskAssigneeSelect: document.getElementById("taskAssigneeSelect"),
-        newTaskError: document.getElementById("newTaskError"),
-
-        reviewModal: document.getElementById("reviewModal"),
-        reviewForm: document.getElementById("reviewForm"),
-        reviewModalTitle: document.getElementById("reviewModalTitle"),
-        reviewActionBanner: document.getElementById("reviewActionBanner"),
-        reviewContextBox: document.getElementById("reviewContextBox"),
-        reviewCommentLabel: document.getElementById("reviewCommentLabel"),
-        reviewCommentInput: document.getElementById("reviewCommentInput"),
-        reviewSubmitBtn: document.getElementById("reviewSubmitBtn"),
-        reviewError: document.getElementById("reviewError"),
-
-        usersModal: document.getElementById("usersModal"),
-        newUserForm: document.getElementById("newUserForm"),
-        newUserName: document.getElementById("newUserName"),
-        newUserPuesto: document.getElementById("newUserPuesto"),
-        newUserUsername: document.getElementById("newUserUsername"),
-        newUserPassword: document.getElementById("newUserPassword"),
-        newUserRole: document.getElementById("newUserRole"),
-        newUserError: document.getElementById("newUserError"),
-        usersTotalCount: document.getElementById("usersTotalCount"),
-        usersTableBody: document.getElementById("usersTableBody"),
-
-        toastContainer: document.getElementById("toastContainer")
-      };
-
-      /* ======================================================================
-         9. TOASTS Y MODALES
-         ====================================================================== */
-      function showToast(message, type = "info", durationMs = 4200) {
-        const toast = document.createElement("div");
-        toast.className = `toast ${type}`;
-        toast.setAttribute("role", "status");
-
-        const msgSpan = document.createElement("span");
-        msgSpan.className = "toast-msg";
-        msgSpan.textContent = message;
-
-        const closeBtn = document.createElement("button");
-        closeBtn.type = "button";
-        closeBtn.className = "toast-close";
-        closeBtn.setAttribute("aria-label", "Cerrar notificación");
-        closeBtn.textContent = "×";
-        closeBtn.addEventListener("click", () => toast.remove());
-
-        toast.appendChild(msgSpan);
-        toast.appendChild(closeBtn);
-        els.toastContainer.appendChild(toast);
-
-        if (durationMs > 0) {
-          setTimeout(() => {
-            if (toast.isConnected) toast.remove();
-          }, durationMs);
-        }
-      }
-
-      function openModal(modalEl, focusEl = null) {
-        modalEl.classList.remove("hidden");
-        if (focusEl) {
-          setTimeout(() => focusEl.focus(), 40);
-        }
-      }
-
-      function closeModal(modalEl) {
-        modalEl.classList.add("hidden");
-        if (modalEl === els.reviewModal) {
-          pendingReview = null;
-        }
-      }
-
-      function closeAllModals() {
-        closeModal(els.newTaskModal);
-        closeModal(els.reviewModal);
-        closeModal(els.usersModal);
-      }
-
-      /* ======================================================================
-         10. AUTENTICACIÓN Y SESIÓN
-         ====================================================================== */
-      function getUserById(userId) {
-        return appData.users.find((u) => u.id === userId) || null;
-      }
-
-      function getWorkers() {
-        return appData.users.filter((u) => u.rol === "trabajador");
-      }
-
-      function restoreSession() {
-        const session = StorageService.loadSession();
-        if (!session || !session.userId) {
-          currentUser = null;
-          renderView();
-          return;
-        }
-        const user = getUserById(session.userId);
-        if (!user) {
-          StorageService.clearSession();
-          currentUser = null;
-          renderView();
-          return;
-        }
-        currentUser = user;
-        renderView();
-      }
-
-      function handleLoginSubmit(event) {
-        event.preventDefault();
-        const username = els.loginUsername.value.trim();
-        const password = els.loginPassword.value;
-
-        els.loginError.classList.add("hidden");
-
-        if (!username || !password) {
-          els.loginError.textContent = "Por favor ingresa tu usuario y contraseña.";
-          els.loginError.classList.remove("hidden");
-          return;
-        }
-
-        const matchedUser = appData.users.find(
-          (u) => u.usuario.toLowerCase() === username.toLowerCase() && u.password === password
-        );
-
-        if (!matchedUser) {
-          els.loginError.textContent = "Usuario o contraseña incorrectos. Verifica tus credenciales.";
-          els.loginError.classList.remove("hidden");
-          return;
-        }
-
-        currentUser = matchedUser;
-        StorageService.saveSession(matchedUser.id);
-        els.loginForm.reset();
-        els.searchInput.value = "";
-        els.ageFilter.value = "all";
-        els.workerFilter.value = "all";
-        renderView();
-        showToast(`Bienvenido(a), ${matchedUser.nombre} (${matchedUser.rol === "jefa" ? "Jefa" : "Trabajador"}).`, "success");
-      }
-
-      function handleLogout() {
-        currentUser = null;
-        StorageService.clearSession();
-        stopLiveTimer();
-        closeAllModals();
-        expandedReviews.clear();
-        expandedTimes.clear();
-        renderView();
-        showToast("Sesión cerrada correctamente.", "info");
-      }
-
-      /* ======================================================================
-         11. ACTUALIZACIÓN DE TIEMPOS EN VIVO (CADA 30 SEGUNDOS)
-         Actualiza solo los nodos de tiempo sin colapsar desplegables.
-         ====================================================================== */
-      function startLiveTimer() {
-        stopLiveTimer();
-        timerHandle = setInterval(refreshLiveTimers, TIMER_INTERVAL_MS);
-      }
-
-      function stopLiveTimer() {
-        if (timerHandle !== null) {
-          clearInterval(timerHandle);
-          timerHandle = null;
-        }
-      }
-
-      function refreshLiveTimers() {
-        if (!currentUser) return;
-        const now = Date.now();
-        let orangeCount = 0;
-        let redCount = 0;
-
-        // Actualizar badges de cada tarjeta visible y bordes de antigüedad
-        const visibleTasks = getRoleScopedTasks();
-        visibleTasks.forEach((task) => {
-          const elapsed = TimeTracker.getElapsedInCurrentState(task, now);
-          const level = TimeTracker.getAgingLevel(elapsed);
-          if (level === "orange") orangeCount += 1;
-          if (level === "red") redCount += 1;
-
-          const card = document.querySelector(`.task-card[data-task-id="${CSS.escape(task.id)}"]`);
-          if (!card) return;
-
-          card.classList.remove("age-level-normal", "age-level-orange", "age-level-red");
-          card.classList.add(`age-level-${level}`);
-
-          const badge = card.querySelector("[data-timer-badge]");
-          if (badge) {
-            badge.classList.remove("age-normal", "age-orange", "age-red");
-            badge.classList.add(`age-${level}`);
-            badge.title = `En "${STATE_LABELS[task.estado]}" desde ${formatDateTime(task.estadoDesde)} — ${TimeTracker.getAgingLabel(level)}`;
-            const textEl = badge.querySelector("[data-timer-text]");
-            if (textEl) {
-              textEl.textContent = TimeTracker.formatDuration(elapsed);
-            }
-          }
-
-          // Actualizar desglose de tiempos por etapa (si la Jefa tiene la tarjeta visible)
-          STATES.forEach((st) => {
-            const stageValEl = card.querySelector(`[data-stage-time="${st.id}"]`);
-            if (stageValEl) {
-              stageValEl.textContent = TimeTracker.formatDuration(
-                TimeTracker.getTotalTimeInStage(task, st.id, now)
-              );
-            }
-          });
-        });
-
-        // Actualizar contadores KPI de alertas por si una tarea cruza 3 o 5 días en vivo
-        const orangeKpi = document.querySelector('[data-kpi="orange"]');
-        const redKpi = document.querySelector('[data-kpi="red"]');
-        if (orangeKpi) orangeKpi.textContent = String(orangeCount);
-        if (redKpi) redKpi.textContent = String(redCount);
-      }
-
-      /* ======================================================================
-         12. FILTRADO Y RENDERIZADO DE INTERFAZ
-         ====================================================================== */
-      function getRoleScopedTasks() {
-        if (!currentUser) return [];
-        if (currentUser.rol === "jefa") {
-          return appData.tasks;
-        }
-        return appData.tasks.filter((t) => t.asignadoA === currentUser.id);
-      }
-
-      function getFilteredTasks() {
-        const scoped = getRoleScopedTasks();
-        const searchTerm = els.searchInput.value.trim().toLowerCase();
-        const workerId = currentUser?.rol === "jefa" ? els.workerFilter.value : "all";
-        const ageFilter = els.ageFilter.value;
-        const now = Date.now();
-
-        return scoped.filter((task) => {
-          if (workerId && workerId !== "all" && task.asignadoA !== workerId) {
-            return false;
-          }
-          if (searchTerm) {
-            const hay = `${task.titulo} ${task.descripcion}`.toLowerCase();
-            if (!hay.includes(searchTerm)) return false;
-          }
-          if (ageFilter !== "all") {
-            const level = TimeTracker.getAgingLevel(TimeTracker.getElapsedInCurrentState(task, now));
-            if (ageFilter === "alert" && level === "normal") return false;
-            if (ageFilter === "orange" && level !== "orange") return false;
-            if (ageFilter === "red" && level !== "red") return false;
-          }
-          return true;
-        });
-      }
-
-      function renderView() {
-        if (!currentUser) {
-          els.appView.classList.add("hidden");
-          els.loginView.classList.remove("hidden");
-          stopLiveTimer();
-          return;
-        }
-
-        els.loginView.classList.add("hidden");
-        els.appView.classList.remove("hidden");
-
-        // Actualizar cabecera con identidad y rol activo
-        const isJefa = currentUser.rol === "jefa";
-        els.headerAvatar.textContent = getInitials(currentUser.nombre);
-        els.headerAvatar.className = `avatar role-${currentUser.rol}`;
-        els.headerUserName.textContent = currentUser.nombre;
-        els.headerUserPuesto.textContent = currentUser.puesto;
-        els.headerRoleBadge.textContent = isJefa ? "Jefa" : "Trabajador";
-        els.headerRoleBadge.className = `role-badge ${currentUser.rol}`;
-        els.topbarSubtitle.textContent = isJefa
-          ? "Panel de supervisión · Vista de todas las tareas"
-          : "Mis tareas asignadas · Seguimiento y revisiones";
-
-        // Controles exclusivos por rol
-        els.jefaActions.classList.toggle("hidden", !isJefa);
-        els.workerFilterGroup.classList.toggle("hidden", !isJefa);
-        els.workerBanner.classList.toggle("hidden", isJefa);
-
-        populateWorkerSelectors();
-        renderBoard();
-        startLiveTimer();
-      }
-
-      function populateWorkerSelectors() {
-        const workers = getWorkers();
-
-        // Filtro por trabajador (solo Jefa)
-        const currentFilter = els.workerFilter.value || "all";
-        const filterOptions = [
-          `<option value="all">Todos los trabajadores</option>`,
-          ...workers.map(
-            (w) => `<option value="${escapeHtml(w.id)}">${escapeHtml(w.nombre)} — ${escapeHtml(w.puesto)}</option>`
-          )
-        ];
-        els.workerFilter.innerHTML = filterOptions.join("");
-        if (workers.some((w) => w.id === currentFilter) || currentFilter === "all") {
-          els.workerFilter.value = currentFilter;
-        } else {
-          els.workerFilter.value = "all";
-        }
-
-        // Selector obligatorio del formulario de nueva tarea
-        const assigneePrev = els.taskAssigneeSelect.value;
-        if (workers.length === 0) {
-          els.taskAssigneeSelect.innerHTML = `<option value="">No hay trabajadores registrados</option>`;
-        } else {
-          els.taskAssigneeSelect.innerHTML = [
-            `<option value="">Selecciona un trabajador...</option>`,
-            ...workers.map(
-              (w) => `<option value="${escapeHtml(w.id)}">${escapeHtml(w.nombre)} (${escapeHtml(w.puesto)})</option>`
-            )
-          ].join("");
-          if (workers.some((w) => w.id === assigneePrev)) {
-            els.taskAssigneeSelect.value = assigneePrev;
-          }
-        }
-      }
-
-      function renderKpis(scopedTasks, now) {
-        const counts = {
-          pendiente: 0,
-          en_proceso: 0,
-          revision: 0,
-          aprobado: 0,
-          orange: 0,
-          red: 0
-        };
-
-        scopedTasks.forEach((task) => {
-          counts[task.estado] = (counts[task.estado] || 0) + 1;
-          const level = TimeTracker.getAgingLevel(TimeTracker.getElapsedInCurrentState(task, now));
-          if (level === "orange") counts.orange += 1;
-          if (level === "red") counts.red += 1;
-        });
-
-        const cards = [
-          { cls: "k-pendiente", label: "Pendiente", value: counts.pendiente, sub: "Por iniciar", key: "pendiente" },
-          { cls: "k-en_proceso", label: "En proceso", value: counts.en_proceso, sub: "En ejecución", key: "en_proceso" },
-          { cls: "k-revision", label: "Revisión", value: counts.revision, sub: "Por revisar (Jefa)", key: "revision" },
-          { cls: "k-aprobado", label: "Aprobado", value: counts.aprobado, sub: "Completadas", key: "aprobado" },
-          { cls: "k-orange", label: "Alerta 3+ días", value: counts.orange, sub: "Naranja en etapa", key: "orange" },
-          { cls: "k-red", label: "Crítico 5+ días", value: counts.red, sub: "Rojo en etapa", key: "red" }
-        ];
-
-        els.kpiRow.innerHTML = cards
-          .map(
-            (c) => `
-              <div class="kpi-card ${c.cls}">
-                <div>
-                  <div class="kpi-label">${escapeHtml(c.label)}</div>
-                  <div class="kpi-sub">${escapeHtml(c.sub)}</div>
-                </div>
-                <div class="kpi-value" data-kpi="${c.key}">${c.value}</div>
-              </div>
-            `
-          )
-          .join("");
-      }
-
-      function renderBoard() {
-        if (!currentUser) return;
-        const now = Date.now();
-        const scopedTasks = getRoleScopedTasks();
-        const filteredTasks = getFilteredTasks();
-
-        renderKpis(scopedTasks, now);
-
-        STATES.forEach((stateDef) => {
-          const listEl = els.kanbanBoard.querySelector(`[data-list="${stateDef.id}"]`);
-          const countEl = els.kanbanBoard.querySelector(`[data-count="${stateDef.id}"]`);
-
-          const columnTasks = filteredTasks
-            .filter((t) => t.estado === stateDef.id)
-            .sort((a, b) => {
-              // Prioriza visualmente las tareas más antiguas en su etapa actual
-              return a.estadoDesde - b.estadoDesde;
-            });
-
-          countEl.textContent = String(columnTasks.length);
-
-          if (columnTasks.length === 0) {
-            listEl.innerHTML = `<div class="column-empty">Sin tareas en ${escapeHtml(stateDef.label)}</div>`;
-          } else {
-            listEl.innerHTML = columnTasks.map((task) => buildTaskCardHtml(task, now)).join("");
-          }
-        });
-
-        // Restaurar escuchas de <details> y drag/drop en las tarjetas renderizadas
-        bindCardInteractions();
-
-        if (lastMovedTaskId) {
-          const movedCard = document.querySelector(`.task-card[data-task-id="${CSS.escape(lastMovedTaskId)}"]`);
-          if (movedCard) {
-            movedCard.classList.add("just-moved");
-            setTimeout(() => movedCard.classList.remove("just-moved"), 600);
-          }
-          lastMovedTaskId = null;
-        }
-      }
-
-      function buildTaskCardHtml(task, now) {
-        const assignee = getUserById(task.asignadoA);
-        const assigneeName = assignee ? assignee.nombre : "Usuario eliminado";
-        const assigneePuesto = assignee ? assignee.puesto : "Sin puesto";
-
-        const elapsedMs = TimeTracker.getElapsedInCurrentState(task, now);
-        const agingLevel = TimeTracker.getAgingLevel(elapsedMs);
-        const formattedElapsed = TimeTracker.formatDuration(elapsedMs);
-
-        const reviews = Array.isArray(task.reviews) ? task.reviews : [];
-        const returnCount = reviews.filter((r) => r.tipo === "devuelta").length;
-        const latestReview = reviews.length > 0 ? reviews[reviews.length - 1] : null;
-        const isJefa = currentUser.rol === "jefa";
-        const isAssignedWorker = currentUser.rol === "trabajador" && task.asignadoA === currentUser.id;
-
-        // Último comentario visible directamente en la tarjeta (no oculto)
-        let latestReviewHtml = "";
-        if (latestReview) {
-          const typeLabel = latestReview.tipo === "devuelta" ? "Última devolución de Jefa" : "Comentario de aprobación";
-          latestReviewHtml = `
-            <div class="latest-review-box ${escapeHtml(latestReview.tipo)}">
-              <div class="latest-review-head">
-                <span>${typeLabel}${returnCount > 1 && latestReview.tipo === "devuelta" ? ` (${returnCount} devoluciones)` : ""}</span>
-                <span>${escapeHtml(formatDateTime(latestReview.creadaEn))}</span>
-              </div>
-              <p class="latest-review-text">${escapeHtml(latestReview.comentario)}</p>
-            </div>
-          `;
-        }
-
-        // Historial expandible con TODAS las revisiones registradas
-        let reviewsHistoryHtml = "";
-        if (reviews.length > 0) {
-          const isOpen = expandedReviews.has(task.id) ? " open" : "";
-          const itemsHtml = [...reviews]
-            .map((rev, idx) => ({ rev, number: idx + 1 }))
-            .reverse()
-            .map(
-              ({ rev, number }) => `
-                <div class="review-item ${escapeHtml(rev.tipo)}">
-                  <div class="review-item-head">
-                    <span class="review-type-pill ${escapeHtml(rev.tipo)}">
-                      Rev. #${number} · ${rev.tipo === "devuelta" ? "Devuelta" : "Aprobada"}
-                    </span>
-                    <span class="review-date">${escapeHtml(formatDateTime(rev.creadaEn))}</span>
-                  </div>
-                  <div class="review-author">Autor: ${escapeHtml(rev.autorNombre || "Jefa")}</div>
-                  <p class="review-comment">${escapeHtml(rev.comentario)}</p>
-                </div>
-              `
-            )
-            .join("");
-
-          reviewsHistoryHtml = `
-            <details class="card-details" data-details-type="reviews" data-task-id="${escapeHtml(task.id)}"${isOpen}>
-              <summary>
-                <span>Historial de revisiones (${reviews.length})</span>
-                <span class="summary-arrow" aria-hidden="true">&#9660;</span>
-              </summary>
-              <div class="details-body">${itemsHtml}</div>
-            </details>
-          `;
-        }
-
-        // Desglose de tiempos acumulados por etapa (vista Jefa para detectar cuellos de botella)
-        let stageTimesHtml = "";
-        if (isJefa) {
-          const isOpen = expandedTimes.has(task.id) ? " open" : "";
-          const cellsHtml = STATES.map((st) => {
-            const totalMs = TimeTracker.getTotalTimeInStage(task, st.id, now);
-            const currentClass = task.estado === st.id ? " is-current" : "";
-            return `
-              <div class="stage-time-cell${currentClass}">
-                <span class="stage-time-name">${escapeHtml(st.label)}${task.estado === st.id ? " · actual" : ""}</span>
-                <span class="stage-time-val" data-stage-time="${st.id}">${escapeHtml(TimeTracker.formatDuration(totalMs))}</span>
-              </div>
-            `;
-          }).join("");
-
-          stageTimesHtml = `
-            <details class="card-details" data-details-type="times" data-task-id="${escapeHtml(task.id)}"${isOpen}>
-              <summary>
-                <span>Tiempos por etapa (cuello de botella)</span>
-                <span class="summary-arrow" aria-hidden="true">&#9660;</span>
-              </summary>
-              <div class="details-body">
-                <div class="stage-times-grid">${cellsHtml}</div>
-              </div>
-            </details>
-          `;
-        }
-
-        // Botones de acción visibles SOLO si el rol y estado lo permiten
-        let actionsHtml = "";
-        if (task.estado === "pendiente") {
-          if (isAssignedWorker) {
-            actionsHtml = `
-              <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-action="move" data-task-id="${escapeHtml(task.id)}" data-target="en_proceso">
-                  Iniciar tarea &rarr;
-                </button>
-              </div>
-            `;
-          } else {
-            actionsHtml = `<div class="card-status-note">Esperando a que el trabajador asignado inicie la tarea.</div>`;
-          }
-        } else if (task.estado === "en_proceso") {
-          if (isAssignedWorker) {
-            actionsHtml = `
-              <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-action="move" data-task-id="${escapeHtml(task.id)}" data-target="revision">
-                  Enviar a revisión &rarr;
-                </button>
-              </div>
-            `;
-          } else {
-            actionsHtml = `<div class="card-status-note">En ejecución por el trabajador asignado.</div>`;
-          }
-        } else if (task.estado === "revision") {
-          if (isJefa) {
-            actionsHtml = `
-              <div class="card-actions">
-                <button type="button" class="btn btn-warning btn-sm" data-action="review" data-task-id="${escapeHtml(task.id)}" data-target="pendiente">
-                  &larr; Devolver
-                </button>
-                <button type="button" class="btn btn-success btn-sm" data-action="review" data-task-id="${escapeHtml(task.id)}" data-target="aprobado">
-                  &#10003; Aprobar
-                </button>
-              </div>
-            `;
-          } else {
-            actionsHtml = `<div class="card-status-note">Esperando revisión y comentario de la Jefa.</div>`;
-          }
-        } else if (task.estado === "aprobado") {
-          actionsHtml = `<div class="card-status-note" style="color: #166534;">&#10003; Tarea aprobada y finalizada.</div>`;
-        }
-
-        const returnedBadgeHtml = task.revisadaPendiente
-          ? `<span class="returned-badge">Revisada – pendiente</span>`
-          : "";
-
-        return `
-          <article
-            class="task-card age-level-${agingLevel}"
-            data-task-id="${escapeHtml(task.id)}"
-            data-state="${escapeHtml(task.estado)}"
-            draggable="true"
-            title="Puedes usar los botones de acción o arrastrar (las reglas de rol se validan en ambos casos)"
-          >
-            <div class="card-badges">
-              <span class="status-badge ${escapeHtml(task.estado)}">${escapeHtml(STATE_LABELS[task.estado])}</span>
-              ${returnedBadgeHtml}
-              <span
-                class="age-badge age-${agingLevel}"
-                data-timer-badge
-                title="En &quot;${escapeHtml(STATE_LABELS[task.estado])}&quot; desde ${escapeHtml(formatDateTime(task.estadoDesde))} — ${escapeHtml(TimeTracker.getAgingLabel(agingLevel))}"
-              >
-                <span class="legend-dot" aria-hidden="true"></span>
-                <span data-timer-text>${escapeHtml(formattedElapsed)}</span>
-              </span>
-            </div>
-
-            <div>
-              <h3 class="card-title">${escapeHtml(task.titulo)}</h3>
-              ${task.descripcion ? `<p class="card-desc" style="margin-top: 4px;">${escapeHtml(task.descripcion)}</p>` : ""}
-            </div>
-
-            ${latestReviewHtml}
-            ${stageTimesHtml}
-            ${reviewsHistoryHtml}
-
-            <div class="card-meta">
-              <div class="assignee">
-                <span class="avatar sm role-trabajador" aria-hidden="true">${escapeHtml(getInitials(assigneeName))}</span>
-                <div class="assignee-text">
-                  <span class="assignee-name" title="${escapeHtml(assigneeName)}">${escapeHtml(assigneeName)}</span>
-                  <span class="assignee-role">${escapeHtml(assigneePuesto)}</span>
-                </div>
-              </div>
-              <span class="created-date" title="Fecha de creación: ${escapeHtml(formatDateTime(task.creadaEn))}">
-                Creada: ${escapeHtml(formatShortDate(task.creadaEn))}
-              </span>
-            </div>
-
-            ${actionsHtml}
-          </article>
-        `;
-      }
-
-      function bindCardInteractions() {
-        // Guardar estado de <details> abiertos para que no se colapsen al mover otra tarea
-        els.kanbanBoard.querySelectorAll("details[data-details-type]").forEach((det) => {
-          det.addEventListener("toggle", () => {
-            const taskId = det.dataset.taskId;
-            const set = det.dataset.detailsType === "reviews" ? expandedReviews : expandedTimes;
-            if (det.open) {
-              set.add(taskId);
-            } else {
-              set.delete(taskId);
-            }
-          });
-        });
-
-        // Botones de movimiento directo (trabajador)
-        els.kanbanBoard.querySelectorAll('button[data-action="move"]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const taskId = btn.dataset.taskId;
-            const targetState = btn.dataset.target;
-            attemptMoveTask(taskId, targetState);
-          });
-        });
-
-        // Botones de revisión (jefa — abren modal de comentario obligatorio)
-        els.kanbanBoard.querySelectorAll('button[data-action="review"]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            openReviewModal(btn.dataset.taskId, btn.dataset.target);
-          });
-        });
-
-        // Arrastrar y soltar opcional (pasa por la MISMA validación estricta)
-        els.kanbanBoard.querySelectorAll(".task-card").forEach((card) => {
-          card.addEventListener("dragstart", (event) => {
-            draggedTaskId = card.dataset.taskId;
-            card.classList.add("dragging");
-            if (event.dataTransfer) {
-              event.dataTransfer.effectAllowed = "move";
-              event.dataTransfer.setData("text/plain", draggedTaskId);
-            }
-          });
-
-          card.addEventListener("dragend", () => {
-            draggedTaskId = null;
-            card.classList.remove("dragging");
-            clearColumnDragHighlights();
-          });
-        });
-      }
-
-      function clearColumnDragHighlights() {
-        els.kanbanBoard.querySelectorAll(".column").forEach((col) => {
-          col.classList.remove("drag-over", "drag-over-denied");
-        });
-      }
-
-      function bindColumnDropZones() {
-        els.kanbanBoard.querySelectorAll(".column").forEach((column) => {
-          const targetState = column.dataset.state;
-
-          column.addEventListener("dragover", (event) => {
-            if (!draggedTaskId) return;
-            event.preventDefault();
-            const task = appData.tasks.find((t) => t.id === draggedTaskId);
-            const check = WorkflowRules.validateTransition(currentUser, task, targetState, {
-              skipCommentCheck: true
-            });
-            column.classList.toggle("drag-over", check.allowed);
-            column.classList.toggle("drag-over-denied", !check.allowed && task?.estado !== targetState);
-          });
-
-          column.addEventListener("dragleave", (event) => {
-            if (!column.contains(event.relatedTarget)) {
-              column.classList.remove("drag-over", "drag-over-denied");
-            }
-          });
-
-          column.addEventListener("drop", (event) => {
-            event.preventDefault();
-            clearColumnDragHighlights();
-            const taskId = draggedTaskId || (event.dataTransfer ? event.dataTransfer.getData("text/plain") : "");
-            if (!taskId) return;
-
-            const task = appData.tasks.find((t) => t.id === taskId);
-            if (!task || task.estado === targetState) return;
-
-            const check = WorkflowRules.validateTransition(currentUser, task, targetState, {
-              skipCommentCheck: true
-            });
-
-            if (!check.allowed) {
-              showToast(check.message, "error", 5200);
-              return;
-            }
-
-            if (check.requiresComment) {
-              openReviewModal(taskId, targetState);
-              return;
-            }
-
-            attemptMoveTask(taskId, targetState);
-          });
-        });
-      }
-
-      /* ======================================================================
-         13. ACCIONES DE NEGOCIO (TAREAS, REVISIONES, USUARIOS)
-         ====================================================================== */
-      function attemptMoveTask(taskId, targetState, comment = "") {
-        const task = appData.tasks.find((t) => t.id === taskId);
-        const result = WorkflowRules.executeTransition(currentUser, task, targetState, comment);
-
-        if (!result.ok) {
-          showToast(result.message, "error", 5200);
-          return false;
-        }
-
-        StorageService.save(appData);
-        lastMovedTaskId = task.id;
-        renderBoard();
-
-        if (result.prevState === "revision" && result.targetState === "aprobado") {
-          showToast(`Tarea "${task.titulo}" aprobada.`, "success");
-        } else if (result.prevState === "revision" && result.targetState === "pendiente") {
-          showToast(`Tarea "${task.titulo}" devuelta a Pendiente como "Revisada – pendiente".`, "warning");
-        } else {
-          showToast(`Tarea movida a "${STATE_LABELS[targetState]}". Contador de etapa reiniciado.`, "success");
-        }
-
-        return true;
-      }
-
-      function openNewTaskModal() {
-        if (!WorkflowRules.canCreateTask(currentUser)) {
-          showToast("Solo la Jefa puede crear nuevas tareas.", "error");
-          return;
-        }
-        els.newTaskForm.reset();
-        els.newTaskError.classList.add("hidden");
-        populateWorkerSelectors();
-        openModal(els.newTaskModal, els.taskTitleInput);
-      }
-
-      function handleNewTaskSubmit(event) {
-        event.preventDefault();
-        els.newTaskError.classList.add("hidden");
-
-        if (!WorkflowRules.canCreateTask(currentUser)) {
-          els.newTaskError.textContent = "Solo la Jefa puede crear tareas en Pendiente.";
-          els.newTaskError.classList.remove("hidden");
-          return;
-        }
-
-        const titulo = els.taskTitleInput.value.trim();
-        const descripcion = els.taskDescInput.value.trim();
-        const asignadoA = els.taskAssigneeSelect.value;
-
-        if (!titulo) {
-          els.newTaskError.textContent = "El título de la tarea es obligatorio.";
-          els.newTaskError.classList.remove("hidden");
-          return;
-        }
-
-        const assignedWorker = appData.users.find((u) => u.id === asignadoA && u.rol === "trabajador");
-        if (!assignedWorker) {
-          els.newTaskError.textContent = "Debes asignar obligatoriamente un trabajador válido.";
-          els.newTaskError.classList.remove("hidden");
-          return;
-        }
-
-        const now = Date.now();
-        const newTask = {
-          id: generateId("t"),
-          titulo,
-          descripcion,
-          asignadoA: assignedWorker.id,
-          creadaPor: currentUser.id,
-          estado: "pendiente",
-          estadoDesde: now,
-          creadaEn: now,
-          revisadaPendiente: false,
-          tiemposAcumulados: { pendiente: 0, en_proceso: 0, revision: 0, aprobado: 0 },
-          historialEstados: [
-            { de: null, a: "pendiente", autorId: currentUser.id, autorNombre: currentUser.nombre, en: now, duracionAnteriorMs: 0 }
-          ],
-          reviews: []
-        };
-
-        appData.tasks.unshift(newTask);
-        StorageService.save(appData);
-        lastMovedTaskId = newTask.id;
-        closeModal(els.newTaskModal);
-        renderBoard();
-        showToast(`Tarea creada en Pendiente y asignada a ${assignedWorker.nombre}.`, "success");
-      }
-
-      function openReviewModal(taskId, targetState) {
-        const task = appData.tasks.find((t) => t.id === taskId);
-        const check = WorkflowRules.validateTransition(currentUser, task, targetState, {
-          skipCommentCheck: true
-        });
-
-        if (!check.allowed) {
-          showToast(check.message, "error", 5200);
-          return;
-        }
-
-        const isApprove = targetState === "aprobado";
-        pendingReview = { taskId, targetState };
-
-        const assignee = getUserById(task.asignadoA);
-        els.reviewModalTitle.textContent = isApprove ? "Aprobar tarea" : "Devolver tarea para corrección";
-        els.reviewActionBanner.className = `review-action-banner ${isApprove ? "approve" : "return"}`;
-        els.reviewActionBanner.textContent = isApprove
-          ? "La tarea pasará a Aprobado (verde) y quedará registrado tu comentario."
-          : 'La tarea regresará a Pendiente marcada como "Revisada – pendiente".';
-
-        els.reviewContextBox.innerHTML = `
-          <strong>${escapeHtml(task.titulo)}</strong>
-          <span>Asignada a: ${escapeHtml(assignee ? assignee.nombre : "—")} · Tiempo en Revisión: ${escapeHtml(TimeTracker.formatDuration(TimeTracker.getElapsedInCurrentState(task)))}</span>
-        `;
-
-        els.reviewCommentLabel.textContent = isApprove
-          ? "Comentario de aprobación (obligatorio) *"
-          : "Explica qué debe corregir el trabajador (obligatorio) *";
-
-        els.reviewCommentInput.value = "";
-        els.reviewCommentInput.placeholder = isApprove
-          ? "Ej. Todo cumple con lo solicitado, excelente trabajo."
-          : "Ej. Por favor corregir los totales del apartado 2 y volver a enviar.";
-
-        els.reviewSubmitBtn.textContent = isApprove ? "Aprobar tarea" : "Devolver a Pendiente";
-        els.reviewSubmitBtn.className = `btn ${isApprove ? "btn-success" : "btn-warning"}`;
-        els.reviewError.classList.add("hidden");
-
-        openModal(els.reviewModal, els.reviewCommentInput);
-      }
-
-      function handleReviewSubmit(event) {
-        event.preventDefault();
-        if (!pendingReview) return;
-
-        els.reviewError.classList.add("hidden");
-        const comment = els.reviewCommentInput.value.trim();
-
-        if (!comment) {
-          els.reviewError.textContent = pendingReview.targetState === "aprobado"
-            ? "Debes escribir un comentario de aprobación obligatorio."
-            : "Debes explicar qué corregir antes de devolver la tarea.";
-          els.reviewError.classList.remove("hidden");
-          els.reviewCommentInput.focus();
-          return;
-        }
-
-        const { taskId, targetState } = pendingReview;
-        const ok = attemptMoveTask(taskId, targetState, comment);
-        if (ok) {
-          closeModal(els.reviewModal);
-        }
-      }
-
-      function openUsersModal() {
-        if (!currentUser || currentUser.rol !== "jefa") {
-          showToast("Solo la Jefa puede gestionar usuarios.", "error");
-          return;
-        }
-        els.newUserForm.reset();
-        els.newUserError.classList.add("hidden");
-        renderUsersTable();
-        openModal(els.usersModal, els.newUserName);
-      }
-
-      function renderUsersTable() {
-        els.usersTotalCount.textContent = String(appData.users.length);
-        const rows = appData.users.map((u) => {
-          const assignedCount = appData.tasks.filter((t) => t.asignadoA === u.id).length;
-          return `
-            <tr>
-              <td>
-                <div class="user-cell">
-                  <span class="avatar sm role-${escapeHtml(u.rol)}" aria-hidden="true">${escapeHtml(getInitials(u.nombre))}</span>
-                  <strong>${escapeHtml(u.nombre)}</strong>
-                </div>
-              </td>
-              <td class="mono">${escapeHtml(u.usuario)}</td>
-              <td>${escapeHtml(u.puesto)}</td>
-              <td><span class="role-badge ${escapeHtml(u.rol)}">${u.rol === "jefa" ? "Jefa" : "Trabajador"}</span></td>
-              <td>${assignedCount}</td>
-              <td>${escapeHtml(formatShortDate(u.creadoEn))}</td>
-            </tr>
-          `;
-        });
-        els.usersTableBody.innerHTML = rows.join("");
-      }
-
-      function handleNewUserSubmit(event) {
-        event.preventDefault();
-        els.newUserError.classList.add("hidden");
-
-        if (!currentUser || currentUser.rol !== "jefa") {
-          els.newUserError.textContent = "Solo la Jefa puede crear nuevos usuarios.";
-          els.newUserError.classList.remove("hidden");
-          return;
-        }
-
-        const nombre = els.newUserName.value.trim();
-        const puesto = els.newUserPuesto.value.trim();
-        const usuario = els.newUserUsername.value.trim();
-        const password = els.newUserPassword.value;
-        const rol = els.newUserRole.value === "jefa" ? "jefa" : "trabajador";
-
-        if (!nombre || !puesto || !usuario || !password) {
-          els.newUserError.textContent = "Todos los campos son obligatorios.";
-          els.newUserError.classList.remove("hidden");
-          return;
-        }
-
-        if (/\s/.test(usuario)) {
-          els.newUserError.textContent = "El nombre de usuario no debe contener espacios.";
-          els.newUserError.classList.remove("hidden");
-          return;
-        }
-
-        const duplicate = appData.users.some((u) => u.usuario.toLowerCase() === usuario.toLowerCase());
-        if (duplicate) {
-          els.newUserError.textContent = `El usuario "${usuario}" ya existe. Elige otro nombre de usuario.`;
-          els.newUserError.classList.remove("hidden");
-          return;
-        }
-
-        const newUser = {
-          id: generateId("u"),
-          nombre,
-          puesto,
-          usuario,
-          password, // Solo demo localStorage (en Fase 2 → Supabase Auth)
-          rol,
-          creadoEn: Date.now()
-        };
-
-        appData.users.push(newUser);
-        StorageService.save(appData);
-        els.newUserForm.reset();
-        renderUsersTable();
-        populateWorkerSelectors();
-        showToast(`Usuario "${newUser.usuario}" (${newUser.rol === "jefa" ? "Jefa" : "Trabajador"}) creado correctamente.`, "success");
-      }
-
-      function handleResetDemo() {
-        if (!currentUser || currentUser.rol !== "jefa") {
-          showToast("Solo la Jefa puede restablecer los datos de demostración.", "error");
-          return;
-        }
-        const confirmed = window.confirm(
-          "¿Restablecer los usuarios y tareas de demostración? Se perderán los cambios locales actuales."
-        );
-        if (!confirmed) return;
-
-        appData = StorageService.resetToSeed();
-        const matchingSessionUser = getUserById(currentUser.id) || appData.users[0];
-        currentUser = matchingSessionUser;
-        StorageService.saveSession(currentUser.id);
-        expandedReviews.clear();
-        expandedTimes.clear();
-        renderView();
-        showToast("Datos de demostración restablecidos.", "info");
-      }
-
-      /* ======================================================================
-         14. CONEXIÓN DE EVENTOS E INICIALIZACIÓN
-         ====================================================================== */
-      function bindStaticEvents() {
-        // Login y relleno rápido de cuentas precargadas
-        els.loginForm.addEventListener("submit", handleLoginSubmit);
-
-        els.togglePasswordBtn.addEventListener("click", () => {
-          const isHidden = els.loginPassword.type === "password";
-          els.loginPassword.type = isHidden ? "text" : "password";
-        });
-
-        document.querySelectorAll("[data-fill-user]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            els.loginUsername.value = btn.dataset.fillUser;
-            els.loginPassword.value = btn.dataset.fillPass;
-            els.loginError.classList.add("hidden");
-            els.loginPassword.focus();
-          });
-        });
-
-        // Cabecera y acciones globales
-        els.logoutBtn.addEventListener("click", handleLogout);
-        els.openNewTaskBtn.addEventListener("click", openNewTaskModal);
-        els.openUsersBtn.addEventListener("click", openUsersModal);
-        els.resetDemoBtn.addEventListener("click", handleResetDemo);
-
-        // Filtros
-        els.searchInput.addEventListener("input", renderBoard);
-        els.workerFilter.addEventListener("change", renderBoard);
-        els.ageFilter.addEventListener("change", renderBoard);
-
-        // Formularios modales
-        els.newTaskForm.addEventListener("submit", handleNewTaskSubmit);
-        els.reviewForm.addEventListener("submit", handleReviewSubmit);
-        els.newUserForm.addEventListener("submit", handleNewUserSubmit);
-
-        // Cierre de modales (botón ×, Cancelar, clic en fondo, tecla Escape)
-        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const targetModal = document.getElementById(btn.dataset.closeModal);
-            if (targetModal) closeModal(targetModal);
-          });
-        });
-
-        [els.newTaskModal, els.reviewModal, els.usersModal].forEach((modal) => {
-          modal.addEventListener("click", (event) => {
-            if (event.target === modal) closeModal(modal);
-          });
-        });
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") {
-            closeAllModals();
-          }
-        });
-
-        // Zonas de drop de las columnas fijas
-        bindColumnDropZones();
-
-        // Sincronización entre pestañas del mismo navegador
-        window.addEventListener("storage", (event) => {
-          if (event.key === STORAGE_KEY) {
-            appData = StorageService.load();
-            if (currentUser) {
-              currentUser = getUserById(currentUser.id);
-              renderView();
-              if (!els.usersModal.classList.contains("hidden")) {
-                renderUsersTable();
-              }
-            }
-          } else if (event.key === SESSION_KEY) {
-            restoreSession();
-          }
-        });
-      }
-
-      bindStaticEvents();
-      restoreSession();
-    })();
-  </script>
+  <!-- Orden obligatorio de scripts: configuración → cliente Supabase → lógica app -->
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
